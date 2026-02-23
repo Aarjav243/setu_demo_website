@@ -1,0 +1,92 @@
+/* App-specific styles */
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure proper stacking context */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pin spacer fix for GSAP */
+.pin-spacer {
+  overflow: visible !important;
+}
+
+/* Ensure images don't overflow */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Fix for mobile viewport height */
+@supports (height: 100dvh) {
+  .pinned-stage {
+    height: 100dvh;
+  }
+}
+
+/* Responsive typography adjustments */
+@media (max-width: 768px) {
+  .headline-display {
+    letter-spacing: -0.01em;
+  }
+  
+  .micro-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .will-change-transform {
+    will-change: auto;
+  }
+}
+
+/* Focus styles for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2B6AFF;
+  outline-offset: 2px;
+}
+
+/* Hover lift effect for cards */
+.group:hover .card-photo img {
+  transform: scale(1.05);
+}
+
+/* Form input focus states */
+input:focus,
+textarea:focus {
+  border-color: #2B6AFF;
+}
+
+/* Button press effect */
+button:active {
+  transform: scale(0.98);
+}
+
+/* Ensure proper z-index stacking for pinned sections */
+#hero { z-index: 10; }
+#about { z-index: 20; }
+#pillars { z-index: 30; }
+#execution { z-index: 40; }
+#services { z-index: 50; }
+#case-studies { z-index: 50; }
+#contact { z-index: 50; }
